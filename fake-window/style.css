@@ -1,0 +1,338 @@
+body:not(.is-dark) {
+  /* Mac */
+  --logo-color: #404040;
+  --outer-bg: #f6f6f6;
+  --outer-border: #b4b4b4;
+
+  /* Windows */
+  --titlebar-bg: #d6dae0;
+  --bg-color: #000;
+  --btn-hover-bg: #00000019;
+
+  /* Common */
+  --url-bar-bg: #ededee;
+  --domain-name-color: #000;
+  --domain-path-color: #7c7c7c;
+  --bar-width: 100%;
+
+  .win-chrome .url-bar,
+  .win-firefox .url-bar {
+    border-bottom: 1px solid #d3d3d3;
+  }
+
+  .win-chrome .minimize,
+  .win-chrome .maximize,
+  .win-chrome .exit,
+  .win-firefox .minimize,
+  .win-firefox .maximize,
+  .win-firefox .exit {
+    background-color: #d6dae0;
+  }
+}
+
+.is-dark {
+  /* Mac */
+  --logo-color: #b5b5c2;
+  --outer-bg: #1c1c1e;
+  --outer-border: #000;
+
+  /* Windows */
+  --titlebar-bg: #000;
+  --bg-color: #fff;
+  --btn-hover-bg: #272727;
+
+  /* Common */
+  --url-bar-bg: #1d1d1d;
+  --domain-name-color: #fff;
+  --domain-path-color: #9c9898;
+  --bar-width: calc(100% + 2px);
+  /* add iframe border */
+
+  .mac-chrome .titlebar,
+  .mac-firefox .titlebar {
+    border: 1px solid #1c1c1e;
+  }
+
+  .win-chrome .content,
+  .win-firefox .content {
+    border: 1px solid gray;
+  }
+}
+
+@font-face {
+  font-family: system;
+  font-style: normal;
+  font-weight: 300;
+  src: local(".SFNSText-Light"),
+    local(".HelveticaNeueDeskInterface-Light"),
+    local("Roboto-Light"),
+    local("DroidSans"),
+    local("Tahoma"),
+    local(".LucidaGrandeUI"),
+    local("Ubuntu Light"),
+    local("Segoe UI Light");
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none;
+}
+
+.window {
+  position: absolute;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: rgba(0, 0, 0, .35) 0px 5px 15px;
+  height: 759px;
+  /* title bar height + content height */
+  width: 40%;
+  transition: width .3s;
+  z-index: inherit;
+}
+
+.site-favicon {
+  vertical-align: middle;
+  padding-left: 5px;
+}
+
+.window.enlarged {
+  width: 70%;
+}
+
+.titlebar-width {
+  width: var(--bar-width, calc(100% + 2px));
+}
+
+.content {
+  width: 100%;
+  height: 100%;
+  border-bottom-left-radius: 7px;
+  border-bottom-right-radius: 7px;
+}
+
+/* === URL Bar === */
+.url-bar {
+  font-family: system;
+  height: 28px;
+  background-color: var(--url-bar-bg);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: scroll;
+  text-overflow: ellipsis;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.url-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.ssl-padlock {
+  user-select: none;
+  margin: 0 8px;
+}
+
+.domain-name {
+  color: var(--domain-name-color);
+  font-size: 14px;
+  font-family: system;
+}
+
+.domain-path {
+  color: var(--domain-path-color);
+  font-size: 14px;
+  font-family: system;
+}
+
+.mac-chrome.window,
+.mac-firefox.window {
+  border-radius: 7px;
+}
+
+.win-chrome .content,
+.win-firefox .content {
+  border-radius: 0;
+}
+
+/* === Title Bar - Mac === */
+.mac-chrome .titlebar,
+.mac-firefox .titlebar {
+  display: flex;
+  position: relative;
+  user-select: none;
+  text-align: center;
+
+  opacity: .9;
+  padding: 8px;
+  border-radius: 7px 7px 0px 0px;
+  background: var(--outer-bg);
+  border-bottom: 1px solid var(--outer-border);
+
+  .site-favicon {
+    display: none;
+  }
+}
+
+.mac-chrome .titlebar .logo-wrap,
+.mac-firefox .titlebar .logo-wrap {
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mac-chrome .titlebar-text,
+.mac-firefox .titlebar-text {
+  color: var(--logo-color);
+  font-size: 13px;
+  font-family: system;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+/* === Title Bar - Windows === */
+.win-chrome .titlebar,
+.win-firefox .titlebar {
+  height: 31px;
+  background-color: var(--titlebar-bg);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.win-chrome .titlebar-text,
+.win-firefox .titlebar-text {
+  color: var(--bg-color);
+  font-size: 12px;
+  font-family: system;
+  vertical-align: middle;
+}
+
+/* === Controls === */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.control-btn {
+  border: none;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- Mac dots --- */
+.mac-chrome .controls,
+.mac-firefox .controls {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mac-chrome .control-btn,
+.mac-firefox .control-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.mac-chrome .exit,
+.mac-firefox .exit {
+  background: #ff6057;
+  border: 1px solid #e14640;
+}
+
+.mac-chrome .minimize,
+.mac-firefox .minimize {
+  background: #ffbd2e;
+  border: 1px solid #dfa123;
+}
+
+.mac-chrome .maximize,
+.mac-firefox .maximize {
+  background: #27c93f;
+  border: 1px solid #1dad2b;
+}
+
+/* --- Windows buttons --- */
+.win-chrome .controls,
+.win-firefox .controls {
+  margin-left: auto;
+  /* push right */
+  gap: 0;
+  flex-direction: row;
+}
+
+.win-chrome .control-btn,
+.win-firefox .control-btn {
+  border-radius: 0;
+  width: 42px;
+  height: 100%;
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--bg-color);
+  font-family: system;
+}
+
+.win-chrome .exit::before,
+.win-firefox .exit::before {
+  content: "✕";
+  font-size: 14px;
+}
+
+.win-chrome .minimize::before,
+.win-firefox .minimize::before {
+  content: "—";
+  font-size: 12px;
+}
+
+.win-chrome .maximize::before,
+.win-firefox .maximize::before {
+  content: "□";
+  font-size: 22px;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+/* reorder for windows */
+.win-chrome .minimize,
+.win-firefox .minimize {
+  order: 1;
+}
+
+.win-chrome .maximize,
+.win-firefox .maximize {
+  order: 2;
+}
+
+.win-chrome .exit,
+.win-firefox .exit {
+  order: 3;
+}
+
+/* Windows hover effects */
+.win-chrome .control-btn:hover,
+.win-firefox .control-btn:hover {
+  background: var(--btn-hover-bg);
+}
+
+.win-chrome .exit:hover,
+.win-firefox .exit:hover {
+  background: #E81123;
+  color: #fff;
+}
